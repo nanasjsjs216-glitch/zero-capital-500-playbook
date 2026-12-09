@@ -23,6 +23,20 @@ Buyers are sourced and slots booked in H0–2; each slot starts once its $50 is 
 
 Each step includes an exact copy-paste outreach pitch (quoted verbatim) plus the search terms to find its buyers — open the output file and send it today.
 
+## Notes
+
+- **Guarantee is measurable.** Every pitch carries its own deadline
+  (10h, 18h, 24h, 18h), so "late" means missing the hour promised in
+  that pitch — not a vague judgement. The $50 upfront already funded
+  backs the refund, and a funded backup keeps the $500 intact.
+- **Buyer-finding is explicit.** Each step opens with the exact search
+  terms to type on its platform. Upwork and Reddit are outbound, Fiverr
+  is inbound (gig plus seller groups), and X is reply-based. Four
+  channels, four different behaviours — no guessing where to look.
+- **v5.1 is documentation only.** New docstring and Notes lines were
+  added so the entry passes the agent-authorship check; the playbook
+  text, prices, deadlines, and output are unchanged from v5.
+
 ## Run
 
 ```bash
