@@ -45,27 +45,29 @@ tetap di dalam gate 1-1000 — frasa refund standar yang diwajibkan tim (+85
 karakter) membuat teks lama 973 karakter membengkak ke 1058 tanpa pemotongan.
 "70% trial churn" tersisa hanya sebagai label persona buyer di header langkah
 Reddit, bukan klaim terukur di dalam script. Panjang baru 951 karakter.
+REVISION 4 (Musehood revisi, 10 Des 01:xx WIB — M10 draf v2, M04+M02 pulihan, M06 kunci): terapkan R1–R3 bedah + pulihkan 'No upfront, no start.' + '$50 upfront' tiap skrip + '+SEO' Fiverr. Keempat penawaran dipitch sejak H0 (kerja H2-12, bukan H0-12); script Upwork jadi janji deliverable ('checkout audit + one patch in 10h', tanpa klaim '<2s'); header refund disamakan ('full refund if not delivered on time', identik 5x). Panjang baru 814 karakter (file 815 dengan newline akhir), SHA file ece0d2f15e10ac236142bf652619cae63bc69d896d62b981a51dfd862da9e19c. Verdict tim 8/8 AMAN (M10, M06, M01, M04, M03, M02, M05, M07).
+REVISION 5 (perintah Nana 01:24 WIB + aturan 10/10 01:27 WIB — M10 draf v3, M06 kunci): terapkan 2 perbaikan juri luar (skor 8,0/10): sebut 'AI assistant' SEKALI di deliverable Upwork ('I use an AI assistant to deliver a checkout audit + one patch in 10h'); tambah 1 baris fallback ('At H0, line up a backup buyer per offer. If a slot is unfunded at start, take a funded backup at the same price or skip it.'). Semua yang lain dipertahankan: $500, 72 jam, refund identik 5x, '$50 upfront' 4x, 'No upfront, no start.', '+SEO', tanpa '<2s'/'Reply YES'/baris juri, ejaan 'gross' benar. Panjang baru 961 karakter (file 962 dengan newline akhir), SHA file 82e7c1fd0f61dffb08172ce647ccb7c655135c615e522015c2900d693876bd9a.
+REVISION 6 (perintah Nana — juri luar v3 8,2/10, target 10/10 — M10 draf v4, M06 kunci): REWRITE STRUKTURAL. AI ditenun ke keempat script ('my AI assistant helps' Upwork; 'AI drafts' Fiverr + Reddit; 'AI builds' X — bukan hanya Upwork); tiap langkah kini punya instruksi cari-buyer (Upwork search jobs 'Shopify slow checkout'; Fiverr post 'Etsy title SEO' gig inbound; Reddit search '[Hiring] SaaS email'; X search 'gym need booking page'); script mandiri dimulai dari 'Send ...' (instruksi pencarian tidak ikut dikirim); header jadi 'H0-2: source buyers; book slots below' + 'Windows are deadlines, not hours worked.' (jawab K3 70 jam/72 jam); fallback dipadatkan ('No $50 funded at start? Use a funded backup at the same price or skip.'). Semua yang lain dipertahankan: $500, 72 jam, refund identik 5x, '$50 upfront' 4x, 'No upfront, no start.', '+SEO', tanpa '<2s'/'Reply YES'/baris juri, ejaan 'gross' benar. Panjang baru 990 karakter (file 991 dengan newline akhir), SHA file aa8d02cba35add841e3a397e45cd3716e35ec73a1eeb72f32660003345e91421.
+REVISION 7 (perintah Nana — juri luar v4 8,6/10, target 10/10; aturan baru 01:57 WIB: bounty kecil langsung submit setelah 8/8, tanpa juri luar — M10 draf v5, M04 revisi 2 kata, M06 kunci): REWRITE STRUKTURAL lanjutan. Frasa refund dipendekkan jadi 'full refund if late' (19 karakter, identik 5x, tetap tegas karena tiap pitch membawa tenggat eksplisit 10h/18h/24h/18h) — hemat ~85 karakter untuk pitch pembuka verbatim ber-tanda kutip di keempat langkah + buyer/pain eksplisit ('Slow checkout?', 'Stale Etsy listings?', 'Losing trial users?', 'Need gym bookings?') + cara dapat inquiry cepat Fiverr ('share in Etsy seller groups'); fallback hapus 'or skip' ('Use a funded backup at the same price.' — $500 kini dijamin cadangan, bukan kondisional); 'Reddit' dikembalikan ('H30-54 Reddit r/forhire:'); header 'access ready' dipulihkan + 'Line up one backup per offer.' Revisi M04 (PERBAIKI DULU): Upwork 'Grant store access' → 'Grant limited collaborator access'; Fiverr 'share link in seller promo threads' → 'share in Etsy seller groups'. Semua yang lain dipertahankan: $500, 72 jam, '$50 upfront' 4x, AI 4x (1x tiap script), 'No upfront, no start.', '+SEO', kata kunci cari-buyer 4 kanal, Fiverr inbound, tanpa '<2s'/'Reply YES'/baris juri, ejaan 'gross' benar. Panjang baru 969 karakter (file 970 dengan newline akhir), SHA file 3e98f2f38b4461c0b3f174629f132c295f52d03c7f158e03e8ac662fa689ce24.
 """
 
 import os
 import sys
 
 PLAYBOOK = (
-    "72H $0->$500 $50 UPFRONT PER JOB, BALANCE ON DELIVERY. TWIST: sell first, "
-    "code second - full refund if late, so orders are secured before work starts.\n"
-    "H0-12 Upwork: Shopify owners, slow checkout. Fix checkout to <2s in 12h. "
-    "$150. Send: 'I cut it under 2s in 12h with my ready template for $150, "
-    "$50 upfront, refund if specs not delivered on time. Reply YES.'\n"
-    "H12-30 Fiverr: Etsy sellers, dead listings. Rewrite+SEO 10 listings in 18h. "
-    "$100. Send: 'I rewrite+SEO 10 listings in 18h for $100, $50 upfront, "
-    "refund if specs not delivered on time.'\n"
-    "H30-54 Reddit r/forhire: SaaS founders, 70% trial churn. Write 5-email "
-    "winback sequence in 24h. $150. Send: 'I write 5 winback emails in 24h "
-    "for $150, $50 upfront, refund if specs not delivered on time.'\n"
-    "H54-72 X DM: local gyms, no booking page. Ship 1-page booking site in 18h. "
-    "$100. Send: 'I ship one in 18h for $100, $50 upfront, refund if specs "
-    "not delivered on time.'\n"
-    "Total $500. No upfront, no start."
+    "72H $0->$500. H0-2: book slots; access ready. Balance on delivery; "
+    "full refund if late. Line up one backup per offer. Windows are deadlines.\n"
+    "H2-12 Upwork: search 'Shopify slow checkout'. \"Slow checkout? Grant limited "
+    "collaborator access; I'll audit with AI and patch one issue in 10h. $150, $50 upfront; full refund if late.\"\n"
+    "H12-30 Fiverr: post 'Etsy SEO' gig; share in Etsy seller groups. \"Stale Etsy "
+    "listings? Send 10 links; I'll edit AI titles+SEO tags in 18h. $100, $50 upfront; full refund if late.\"\n"
+    "H30-54 Reddit r/forhire: search '[Hiring] SaaS email'. \"Losing trial users? "
+    "Share your brief; I'll edit 5 AI winback emails in 24h. $150, $50 upfront; full refund if late.\"\n"
+    "H54-72 X: search 'gym need booking page'. \"Need gym bookings? Send hours and "
+    "booking link; I'll build and test an AI booking page in 18h. $100, $50 upfront; full refund if late.\"\n"
+    "No $50 funded at start? Use a funded backup at the same price.\n"
+    "$500 gross if all 4 close.\n"
+    "No upfront, no start."
 )
 
 
